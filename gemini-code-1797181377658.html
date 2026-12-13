@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=620115d8-1980-4f94-8bdc-f9e64a107580
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velvet & Crystal | Blind Box Kẽm Nhung Tinh Thể – Christmas Collection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: {
+                            DEFAULT: '#6B1325',
+                            dark: '#4A0B18',
+                            light: '#8E1D34'
+                        },
+                        pine: {
+                            DEFAULT: '#163A2B',
+                            dark: '#0E261C',
+                            light: '#235641'
+                        },
+                        cream: {
+                            DEFAULT: '#FAF6F0',
+                            dark: '#F1E9DD'
+                        },
+                        champagne: {
+                            DEFAULT: '#D4AF37',
+                            light: '#EAD07A',
+                            pale: '#F7EED3'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF6F0;
+            color: #1E1B18;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+        }
+        .gold-shimmer {
+            background: linear-gradient(110deg, #D4AF37 20%, #FFF3C4 45%, #D4AF37 70%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4s linear infinite;
+        }
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1.5deg); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+        @keyframes boxShake {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            20% { transform: rotate(-6deg) scale(1.04); }
+            40% { transform: rotate(6deg) scale(1.04); }
+            60% { transform: rotate(-4deg) scale(1.06); }
+            80% { transform: rotate(4deg) scale(1.06); }
+        }
+        .box-shaking {
+            animation: boxShake 0.65s ease-in-out;
+        }
+        .glass-nav {
+            background: rgba(250, 246, 240, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+        }
+        .card-hover {
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px -10px rgba(107, 19, 37, 0.14);
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FAF6F0; }
+        ::-webkit-scrollbar-thumb { background: #C8B69E; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #6B1325; }
+    </style>
+</head>
+<body class="antialiased selection:bg-burgundy selection:text-cream">
+
+    <!-- Snowfall Canvas -->
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- Announcement Bar -->
+    <div class="bg-pine text-cream text-xs sm:text-sm py-2 px-4 text-center tracking-wide relative z-50 border-b border-champagne/30">
+        ✨ <span class="text-champagne-light font-medium">Christmas Limited Edition 2026</span> — Miễn phí vận chuyển & thiệp viết tay cho đơn từ <span class="underline decoration-champagne">500.000₫</span>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-40 glass-nav transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#home" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full bg-burgundy flex items-center justify-center text-champagne-light shadow-md group-hover:scale-105 transition">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M12 2L14.8 8.5L22 9.2L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.2L9.2 8.5L12 2Z" fill="rgba(212,175,55,0.2)"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-serif text-2xl font-bold tracking-tight text-burgundy block leading-none">Velvet & Crystal</span>
+                    <span class="text-[10px] uppercase tracking-[0.22em] text-pine font-semibold">Handmade Blind Box</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-700">
+                <a href="#home" class="hover:text-burgundy transition py-1">Trang chủ</a>
+                <a href="#products" class="hover:text-burgundy transition py-1">Sản phẩm</a>
+                <a href="#packaging" class="hover:text-burgundy transition py-1">Bao bì</a>
+                <a href="#unbox-sim" class="hover:text-burgundy transition py-1 flex items-center gap-1">
+                    <span>Thử Unbox</span>
+                    <span class="text-[10px] bg-champagne/25 text-burgundy px-1.5 py-0.5 rounded-full font-bold">Mới</span>
+                </a>
+                <a href="#reviews" class="hover:text-burgundy transition py-1">Đánh giá</a>
+                <a href="#contact" class="hover:text-burgundy transition py-1">Liên hệ</a>
+            </nav>
+
+            <div class="flex items-center gap-3 sm:gap-4">
+                <button onclick="toggleCart()" class="relative p-2.5 rounded-full bg-cream-dark hover:bg-champagne-pale text-burgundy transition" aria-label="Giỏ hàng">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                    </svg>
+                    <span id="cart-badge" class="absolute -top-1 -right-1 bg-burgundy text-cream text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+                </button>
+                <a href="#products" class="hidden sm:inline-flex items-center gap-2 bg-burgundy hover:bg-burgundy-dark text-cream text-sm font-semibold px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition">
+                    <span>Mua ngay</span>
+                </a>
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-burgundy hover:bg-cream-dark">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-champagne/30 px-6 py-4 space-y-3 text-sm font-medium">
+            <a href="#home" onclick="toggleMobileMenu()" class="block py-1.5 text-stone-800 hover:text-burgundy">Trang chủ</a>
+            <a href="#products" onclick="toggleMobileMenu()" class="block py-1.5 text-stone-800 hover:text-burgundy">Sản phẩm</a>
+            <a href="#packaging" onclick="toggleMobileMenu()" class="block py-1.5 text-stone-800 hover:text-burgundy">Thiết kế bao bì</a>
+            <a href="#unbox-sim" onclick="toggleMobileMenu()" class="block py-1.5 text-stone-800 hover:text-burgundy">Thử vận may Unbox</a>
+            <a href="#reviews" onclick="toggleMobileMenu()" class="block py-1.5 text-stone-800 hover:text-burgundy">Đánh giá khách hàng</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block py-1.5 text-stone-800 hover:text-burgundy">Liên hệ</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-br from-burgundy-dark via-burgundy to-pine-dark text-cream pt-12 pb-20 lg:py-24">
+        <div class="absolute top-10 left-10 w-72 h-72 bg-champagne/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-10 w-96 h-96 bg-pine-light/30 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-champagne/40 text-champagne-light text-xs uppercase tracking-widest font-semibold">
+                        <span>🎄 Christmas Collection 2026</span>
+                        <span>•</span>
+                        <span>100% Thủ Công</span>
+                    </div>
+
+                    <p class="font-script text-3xl sm:text-4xl text-champagne-light">Merry & Bright Mystery</p>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-tight">
+                        A Little Christmas Mystery in <span class="gold-shimmer italic">Every Box</span>
+                    </h1>
+
+                    <p class="text-cream/85 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Những tạo tác thủ công từ sợi kẽm nhung mềm mịn kết hợp pha lê tinh thể bắt sáng lấp lánh, được niêm phong bí mật trong từng chiếc hộp quà Giáng sinh. Mỗi lần mở hộp là một lần chạm vào phép màu mùa đông.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#products" class="px-7 py-3.5 rounded-full bg-champagne hover:bg-champagne-light text-burgundy-dark font-bold text-sm sm:text-base shadow-lg shadow-black/20 transition transform hover:-translate-y-0.5">
+                            Khám phá bộ sưu tập
+                        </a>
+                        <button onclick="quickBuyFullSet()" class="px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-champagne/50 text-cream font-semibold text-sm sm:text-base backdrop-blur-sm transition">
+                            Mua ngay hộp bí mật
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="font-serif text-2xl sm:text-3xl font-bold text-champagne-light">6 Mẫu</div>
+                            <div class="text-xs text-cream/75">5 thường + 1 Secret</div>
+                        </div>
+                        <div>
+                            <div class="font-serif text-2xl sm:text-3xl font-bold text-champagne-light">1:72</div>
+                            <div class="text-xs text-cream/75">Tỷ lệ hiếm Secret</div>
+                        </div>
+                        <div>
+                            <div class="font-serif text-2xl sm:text-3xl font-bold text-champagne-light">4.95 ★</div>
+                            <div class="text-xs text-cream/75">1.200+ hộp đã mở</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md animate-float">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-champagne/30 to-transparent rounded-3xl blur-2xl"></div>
+                        <div class="relative bg-gradient-to-b from-[#7E192E] to-[#3B0914] border-2 border-champagne/60 rounded-3xl p-7 shadow-2xl text-center">
+                            <div class="flex justify-between items-center text-xs text-champagne-light/90 uppercase tracking-widest mb-4">
+                                <span>No. 01–06</span>
+                                <span>Velvet × Crystal</span>
+                            </div>
+
+                            <div class="my-2 flex justify-center">
+                                <svg class="w-64 h-64 drop-shadow-[0_15px_25px_rgba(0,0,0,0.45)]" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M42 54L45 62L53 65L45 68L42 76L39 68L31 65L39 62L42 54Z" fill="#EAD07A"/>
+                                    <path d="M218 44L220 50L226 52L220 54L218 60L216 54L210 52L216 50L218 44Z" fill="#EAD07A"/>
+                                    <circle cx="212" cy="185" r="3" fill="#FFF3C4"/>
+                                    <circle cx="48" cy="175" r="2.5" fill="#FFF3C4"/>
+                                    <rect x="52" y="108" width="156" height="114" rx="14" fill="#FAF6F0" stroke="#D4AF37" stroke-width="3"/>
+                                    <rect x="66" y="108" width="14" height="114" fill="#163A2B" fill-opacity="0.12"/>
+                                    <rect x="180" y="108" width="14" height="114" fill="#163A2B" fill-opacity="0.12"/>
+                                    <rect x="116" y="108" width="28" height="114" fill="#6B1325"/>
+                                    <rect x="120" y="108" width="2" height="114" fill="#D4AF37"/>
+                                    <rect x="138" y="108" width="2" height="114" fill="#D4AF37"/>
+                                    <circle cx="130" cy="165" r="28" fill="#163A2B" stroke="#D4AF37" stroke-width="3"/>
+                                    <text x="130" y="176" text-anchor="middle" fill="#EAD07A" font-family="Cormorant Garamond, serif" font-size="34" font-weight="bold">?</text>
+                                    <g transform="rotate(-4 130 95)">
+                                        <rect x="44" y="80" width="172" height="32" rx="10" fill="#6B1325" stroke="#D4AF37" stroke-width="3"/>
+                                        <rect x="116" y="80" width="28" height="32" fill="#163A2B"/>
+                                        <path d="M130 80C112 52 78 56 86 76C92 88 118 82 130 80Z" fill="#D4AF37"/>
+                                        <path d="M130 80C148 52 182 56 174 76C168 88 142 82 130 80Z" fill="#EAD07A"/>
+                                        <circle cx="130" cy="79" r="8" fill="#FFF3C4" stroke="#6B1325" stroke-width="2"/>
+                                    </g>
+                                    <path d="M172 62L176 72L186 76L176 80L172 90L168 80L158 76L168 72L172 62Z" fill="#FFF3C4"/>
+                                </svg>
+                            </div>
+
+                            <h3 class="font-serif text-2xl font-bold text-cream">Mystery Velvet Box</h3>
+                            <p class="text-xs text-cream/80 mt-1">Bên trong chứa 1 nhân vật kẽm nhung đính tinh thể ngẫu nhiên + thẻ sưu tầm</p>
+                            
+                            <div class="mt-5 pt-4 border-t border-champagne/25 flex items-center justify-between">
+                                <span class="text-xs text-champagne-light font-medium">Giá mỗi hộp lẻ</span>
+                                <span class="font-serif text-2xl font-bold text-champagne-light">129.000₫</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HIGHLIGHTS / SPECIAL FEATURES -->
+    <section class="py-16 bg-cream relative z-10 border-b border-champagne/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white/80 backdrop-blur p-7 rounded-2xl border border-champagne/30 shadow-sm flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-burgundy/10 text-burgundy flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-burgundy">100% Handmade Tinh Xảo</h3>
+                        <p class="text-sm text-stone-600 mt-1.5 leading-relaxed">
+                            Mỗi chi tiết được uốn nắn thủ công từ kẽm nhung cao cấp dày sợi kết hợp hạt pha lê K9 bắt sáng tự nhiên, không sản xuất công nghiệp đại trà.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white/80 backdrop-blur p-7 rounded-2xl border border-champagne/30 shadow-sm flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-pine/10 text-pine flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-pine">Mystery Blind Box</h3>
+                        <p class="text-sm text-stone-600 mt-1.5 leading-relaxed">
+                            Hộp niêm phong hoàn toàn bí mật. Bạn sẽ không biết trước nhân vật nào đang chờ đợi cho tới khoảnh khắc tự tay xé tem mở hộp.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white/80 backdrop-blur p-7 rounded-2xl border border-champagne/30 shadow-sm flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-champagne/25 text-burgundy-dark flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-burgundy">Christmas Limited Collection</h3>
+                        <p class="text-sm text-stone-600 mt-1.5 leading-relaxed">
+                            Bộ sưu tập giới hạn mùa lễ hội 2026 kèm móc khóa mạ vàng champagne và thẻ chứng nhận nhân vật sưu tầm riêng biệt.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <section id="products" class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-pine">Christmas Collection 2026</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-burgundy mt-2">Bộ Sưu Tập Blind Box Giáng Sinh</h2>
+                <p class="text-stone-600 text-sm sm:text-base mt-3 leading-relaxed">
+                    Khám phá các tạo tác có thể xuất hiện trong bộ sưu tập. Lưu ý: Vì đây là dòng <strong class="text-burgundy">Blind Box bí mật</strong>, khi đặt hộp lẻ bạn sẽ nhận ngẫu nhiên 1 trong 6 thiết kế dưới đây (bao gồm cơ hội trúng phiên bản hiếm <span class="text-pine font-semibold">Secret Edition</span>).
+                </p>
+            </div>
+
+            <div class="bg-pine text-cream rounded-2xl p-4 sm:p-5 mb-10 flex flex-col sm:flex-row items-center justify-between gap-4 border border-champagne/40 shadow-md">
+                <div class="flex items-center gap-3 text-center sm:text-left">
+                    <span class="text-2xl">🎁</span>
+                    <div class="text-xs sm:text-sm">
+                        <span class="font-bold text-champagne-light">Quy tắc Blind Box:</span> Đặt <strong>1 Hộp Bí Mật (129k)</strong> để nhận ngẫu nhiên 1 mẫu, hoặc chọn <strong>Trọn Bộ 1 Set 6 Hộp Không Trùng (749k)</strong>!
+                    </div>
+                </div>
+                <div class="flex gap-2 shrink-0">
+                    <button onclick="addToCart('mystery-single')" class="px-4 py-2 rounded-full bg-champagne text-burgundy-dark font-bold text-xs sm:text-sm hover:bg-champagne-light transition">
+                        + 1 Hộp Bí Mật (129k)
+                    </button>
+                    <button onclick="addToCart('mystery-set')" class="px-4 py-2 rounded-full bg-burgundy text-cream border border-champagne/50 font-semibold text-xs sm:text-sm hover:bg-burgundy-dark transition">
+                        + Trọn Bộ 6 Hộp (749k)
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10" id="filter-buttons">
+                <button data-filter="all" class="filter-btn active px-5 py-2 rounded-full text-sm font-semibold bg-burgundy text-cream shadow transition">
+                    Tất cả (8)
+                </button>
+                <button data-filter="blindbox" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold bg-white text-stone-700 border border-stone-200 hover:border-burgundy transition">
+                    Hộp Bí Mật (2)
+                </button>
+                <button data-filter="regular" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold bg-white text-stone-700 border border-stone-200 hover:border-burgundy transition">
+                    Mẫu Thường (5)
+                </button>
+                <button data-filter="secret" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold bg-white text-stone-700 border border-stone-200 hover:border-burgundy transition">
+                    ✨ Secret Edition
+                </button>
+            </div>
+
+            <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- PACKAGING SECTION -->
+    <section id="packaging" class="py-20 bg-cream-dark/50 border-t border-champagne/30 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-pine">Bao bì & Trải nghiệm mở hộp</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-burgundy mt-2">Thiết Kế Bao Bì</h2>
+                <p class="text-stone-600 text-sm sm:text-base mt-3 leading-relaxed">
+                    Crystals Merry Christmas có ba cách trình bày: kệ trưng bày đỏ ánh kim, hộp lẻ hồng pastel và phiên bản nơ đỏ nắp kraft. Mặt hộp in cốt truyện đêm Giáng sinh cùng bảng What Inside? giới thiệu các nhân vật.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-3xl overflow-hidden border border-champagne/30 shadow-sm flex flex-col card-hover">
+                    <div class="aspect-[4/3] w-full overflow-hidden bg-cream-dark">
+                        <img src="https://i.postimg.cc/tTwX0PzZ/1797176862543-569059212987665824-g8841822323337863665-e1a9526755f887f48caa14b8c1d40033.jpg" alt="Kệ trưng bày Crystals Merry Christmas màu đỏ ánh kim có hình Santa, tuần lộc, người tuyết, đèn sao và các hộp quà bên trong" loading="lazy" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold text-burgundy">Kệ trưng bày Crystals Merry Christmas</h3>
+                            <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+                                Kệ đỏ ánh kim với Santa, tuần lộc, người tuyết và dải đèn sao, xếp gọn 6 hộp hồng pastel bên trong.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl overflow-hidden border border-champagne/30 shadow-sm flex flex-col card-hover">
+                    <div class="aspect-[4/3] w-full overflow-hidden bg-cream-dark">
+                        <img src="https://i.postimg.cc/nLLZCTRq/1797176683332-569059212987665824-g8841822323337863665-dc417fdf51c3fe314cdb788eb066c795.jpg" alt="Hộp lẻ hồng pastel Crystals Merry Christmas đặt trên kệ trưng bày đỏ ánh kim" loading="lazy" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold text-burgundy">Hộp lẻ hồng pastel</h3>
+                            <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+                                Mặt trước in cây thông ánh kim Merry Christmas, mặt bên có bảng What Inside? cho các nhân vật bên trong.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl overflow-hidden border border-champagne/30 shadow-sm flex flex-col card-hover">
+                    <div class="aspect-[4/3] w-full overflow-hidden bg-cream-dark">
+                        <img src="https://i.postimg.cc/tTwX0PzZ/1797176862543-569059212987665824-g8841822323337863665-e1a9526755f887f48caa14b8c1d40033.jpg" alt="Phiên bản hộp quà nắp giấy kraft thắt nơ ruy băng đỏ cùng cốt truyện, bảng What Inside?, mã QR và mã vạch" loading="lazy" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold text-burgundy">Phiên bản nơ đỏ nắp kraft</h3>
+                            <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+                                Nắp giấy kraft thắt nơ ruy băng đỏ như một món quà thật. Mặt sau in cốt truyện, bảng What Inside?, mã QR và mã vạch.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE BLIND BOX UNBOXING SIMULATOR -->
+    <section id="unbox-sim" class="py-20 bg-pine-dark text-cream relative overflow-hidden z-10">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:24px_24px]"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
+            <span class="text-xs uppercase tracking-[0.25em] text-champagne-light font-semibold">Trải nghiệm tương tác</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold mt-2">Thử Vận May Mở Hộp Giáng Sinh</h2>
+            <p class="text-cream/80 text-sm sm:text-base mt-3 max-w-xl mx-auto">
+                Chạm vào hộp quà bên dưới để mô phỏng cảm giác hồi hộp khi mở Blind Box Kẽm Nhung Tinh Thể. Liệu bạn có chạm tay được vào phiên bản <span class="text-champagne-light font-semibold">Secret Golden Angel (1:72)</span>?
+            </p>
+
+            <div class="mt-10 bg-white/5 border border-champagne/35 rounded-3xl p-8 sm:p-10 backdrop-blur-md max-w-xl mx-auto shadow-2xl">
+                <div id="sim-stage" class="min-h-[240px] flex flex-col items-center justify-center">
+                    <div id="sim-box" onclick="simulateUnbox()" class="cursor-pointer group transition transform hover:scale-105">
+                        <div class="w-40 h-40 mx-auto rounded-3xl bg-gradient-to-br from-burgundy to-burgundy-dark border-2 border-champagne flex flex-col items-center justify-center shadow-xl relative">
+                            <span class="text-5xl mb-1 group-hover:scale-110 transition">🎁</span>
+                            <span class="text-[11px] uppercase tracking-widest text-champagne-light font-bold">Chạm để mở</span>
+                            <span class="absolute -top-2 -right-2 bg-champagne text-burgundy-dark text-[10px] font-extrabold px-2 py-0.5 rounded-full">BLIND</span>
+                        </div>
+                    </div>
+                    <p id="sim-hint" class="text-xs text-cream/70 mt-4">Nhấn vào hộp quà để khám phá nhân vật ẩn bên trong</p>
+                </div>
+
+                <div class="mt-6 flex flex-wrap justify-center gap-3">
+                    <button onclick="simulateUnbox()" class="px-6 py-2.5 rounded-full bg-champagne hover:bg-champagne-light text-burgundy-dark font-bold text-sm transition">
+                        ✨ Mở thử hộp ngay
+                    </button>
+                    <button onclick="addToCart('mystery-single')" class="px-6 py-2.5 rounded-full bg-burgundy hover:bg-burgundy-light border border-champagne/40 text-cream font-semibold text-sm transition">
+                        Đặt hộp thật giao tận nhà
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CUSTOMER REVIEWS SECTION -->
+    <section id="reviews" class="py-20 bg-cream relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-[0.25em] text-pine">Cảm nhận thực tế</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-burgundy mt-2">Khách Hàng Nói Gì Khi Mở Hộp?</h2>
+                </div>
+
+                <div class="bg-white px-6 py-4 rounded-2xl border border-champagne/40 shadow-sm flex items-center gap-5">
+                    <div class="text-center">
+                        <div class="font-serif text-4xl font-bold text-burgundy">4.95<span class="text-lg text-stone-400">/5</span></div>
+                        <div class="text-champagne text-sm tracking-wider">★★★★★</div>
+                    </div>
+                    <div class="h-10 w-px bg-stone-200"></div>
+                    <div class="text-xs sm:text-sm text-stone-600 space-y-0.5">
+                        <div class="font-bold text-pine">99.2% khách hàng hài lòng</div>
+                        <div>Dựa trên 428 đánh giá đã xác thực</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl p-7 border border-champagne/30 shadow-sm flex flex-col justify-between card-hover">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-champagne text-base">★★★★★</div>
+                            <span class="text-[11px] font-semibold bg-pine/10 text-pine px-2.5 py-1 rounded-full">Đã mua Full Set</span>
+                        </div>
+                        <p class="text-stone-700 text-sm leading-relaxed italic">
+                            "Mình mua 2 hộp lẻ tặng bạn thân mà bất ngờ mở trúng ngay bé Secret Golden Angel! Kẽm nhung dày dặn, lông mịn không bị xơ, phần cánh đính pha lê dưới đèn vàng lung linh cực kỳ."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-stone-100 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-burgundy text-cream font-serif font-bold flex items-center justify-center">MA</div>
+                        <div>
+                            <div class="text-sm font-bold text-stone-900">Minh Anh Nguyễn</div>
+                            <div class="text-xs text-stone-500">Mở trúng: Secret Golden Starlight Angel</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-7 border border-champagne/30 shadow-sm flex flex-col justify-between card-hover">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-champagne text-base">★★★★★</div>
+                            <span class="text-[11px] font-semibold bg-burgundy/10 text-burgundy px-2.5 py-1 rounded-full">Đã mua 3 Hộp</span>
+                        </div>
+                        <p class="text-stone-700 text-sm leading-relaxed italic">
+                            "Hộp đóng gói sang như quà boutique, mở ra thơm nhẹ mùi quế hồi Giáng sinh. Bé Cuppy Claus treo lên túi xách ai cũng hỏi mua ở đâu vì nhìn thủ công rất có hồn."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-stone-100 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-pine text-cream font-serif font-bold flex items-center justify-center">TL</div>
+                        <div>
+                            <div class="text-sm font-bold text-stone-900">Thảo Linh Trần</div>
+                            <div class="text-xs text-stone-500">Mở trúng: Cuppy Claus</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-7 border border-champagne/30 shadow-sm flex flex-col justify-between card-hover">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-champagne text-base">★★★★★</div>
+                            <span class="text-[11px] font-semibold bg-pine/10 text-pine px-2.5 py-1 rounded-full">Quà tặng Giáng sinh</span>
+                        </div>
+                        <p class="text-stone-700 text-sm leading-relaxed italic">
+                            "Cảm giác tự tay xé lớp niêm phong hồi hộp thật sự. Mình mở được Choco, chiếc mũi trái tim đỏ bắt sáng siêu xinh, kèm thẻ nhân vật ép kim rất đáng sưu tầm."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-stone-100 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-champagne text-burgundy-dark font-serif font-bold flex items-center justify-center">KH</div>
+                        <div>
+                            <div class="text-sm font-bold text-stone-900">Khánh Huyền Lê</div>
+                            <div class="text-xs text-stone-500">Mở trúng: Choco</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-20 bg-cream-dark/70 border-t border-champagne/30 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-[0.25em] text-pine">Kết nối cùng xưởng thủ công</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-burgundy leading-tight">
+                        Let’s Make Your Christmas Sparkle!
+                    </h2>
+                    <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+                        Bạn cần đặt quà tặng doanh nghiệp số lượng lớn, viết thiệp chúc mừng riêng hoặc tư vấn về bộ sưu tập Blind Box Giáng sinh? Hãy nhắn cho tụi mình nhé!
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-full bg-burgundy text-champagne-light flex items-center justify-center shrink-0">📍</div>
+                            <div>
+                                <div class="font-bold text-sm text-stone-900">Atelier Velvet & Crystal</div>
+                                <div class="text-sm text-stone-600">24 Nguyễn Thị Minh Khai, Quận 1, TP. Hồ Chí Minh</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-full bg-pine text-champagne-light flex items-center justify-center shrink-0">📞</div>
+                            <div>
+                                <div class="font-bold text-sm text-stone-900">Hotline & Zalo</div>
+                                <div class="text-sm text-stone-600">0338555745 • hello@velvetcrystal.vn</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-full bg-champagne/30 text-burgundy flex items-center justify-center shrink-0">⏱️</div>
+                            <div>
+                                <div class="font-bold text-sm text-stone-900">Thời gian phản hồi dự kiến</div>
+                                <div class="text-sm text-stone-600">Trong vòng 15 – 30 phút (08:30 – 22:00 hàng ngày)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4">
+                        <div class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">Theo dõi hành trình mở hộp</div>
+                        <div class="flex gap-3">
+                            <a href="https://i.postimg.cc/nLLZCTRq/1797176683332-569059212987665824-g8841822323337863665-dc417fdf51c3fe314cdb788eb066c795.jpg" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-white border border-champagne/40 text-xs font-semibold text-burgundy hover:bg-burgundy hover:text-cream transition">Instagram</a>
+                            <a href="#contact" onclick="showToast('Đã sao chép link TikTok @velvetcrystal.unbox')" class="px-4 py-2 rounded-full bg-white border border-champagne/40 text-xs font-semibold text-burgundy hover:bg-burgundy hover:text-cream transition">TikTok</a>
+                            <a href="https://www.facebook.com/share/1JRDifKxPa/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-white border border-champagne/40 text-xs font-semibold text-burgundy hover:bg-burgundy hover:text-cream transition">Facebook</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <form id="contact-form" novalidate class="bg-white rounded-3xl p-7 sm:p-10 border border-champagne/40 shadow-lg space-y-5">
+                        <h3 class="font-serif text-2xl font-bold text-burgundy">Gửi lời nhắn cho chúng tôi</h3>
+                        
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">Họ và tên *</label>
+                                <input type="text" id="contact-name" placeholder="Ví dụ: Nguyễn Minh Anh" class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-burgundy focus:ring-2 focus:ring-burgundy/15 outline-none text-sm transition">
+                                <p id="err-name" class="text-xs text-red-600 mt-1 hidden">Vui lòng nhập họ và tên của bạn.</p>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">Số điện thoại *</label>
+                                <input type="tel" id="contact-phone" placeholder="Ví dụ: 0912 345 678" class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-burgundy focus:ring-2 focus:ring-burgundy/15 outline-none text-sm transition">
+                                <p id="err-phone" class="text-xs text-red-600 mt-1 hidden">Vui lòng nhập số điện thoại hợp lệ (10 số).</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">Email *</label>
+                            <input type="email" id="contact-email" placeholder="ban@example.com" class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-burgundy focus:ring-2 focus:ring-burgundy/15 outline-none text-sm transition">
+                            <p id="err-email" class="text-xs text-red-600 mt-1 hidden">Vui lòng nhập địa chỉ email hợp lệ.</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">Nội dung tin nhắn *</label>
+                            <textarea id="contact-message" rows="4" placeholder="Bạn muốn tư vấn mẫu Blind Box, đặt set quà tặng hay gửi lời nhắn đặc biệt..." class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-burgundy focus:ring-2 focus:ring-burgundy/15 outline-none text-sm transition"></textarea>
+                            <p id="err-message" class="text-xs text-red-600 mt-1 hidden">Vui lòng nhập nội dung tin nhắn (tối thiểu 10 ký tự).</p>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-full bg-burgundy hover:bg-burgundy-dark text-cream font-bold text-sm sm:text-base shadow-md transition">
+                            Gửi thông tin ngay ✨
+                        </button>
+
+                        <div id="contact-success" class="hidden p-4 rounded-xl bg-pine/10 border border-pine/30 text-pine text-sm font-medium">
+                            🎄 Cảm ơn bạn! Lời nhắn đã được gửi đến xưởng Velvet & Crystal. Chúng tôi sẽ phản hồi trong vòng 15–30 phút tới.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-burgundy-dark text-cream pt-16 pb-8 border-t border-champagne/30 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-champagne text-burgundy-dark flex items-center justify-center font-bold">✦</div>
+                        <span class="font-serif text-2xl font-bold text-cream">Velvet & Crystal</span>
+                    </div>
+                    <p class="text-xs text-cream/75 leading-relaxed">
+                        Thương hiệu Blind Box thủ công từ kẽm nhung và pha lê tinh thể. Gói trọn sự ấm áp và bất ngờ diệu kỳ trong từng hộp quà Giáng sinh.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-champagne-light mb-4">Liên kết nhanh</h4>
+                    <ul class="space-y-2.5 text-xs text-cream/80">
+                        <li><a href="#home" class="hover:text-champagne-light transition">Trang chủ</a></li>
+                        <li><a href="#products" class="hover:text-champagne-light transition">Bộ sưu tập Giáng sinh</a></li>
+                        <li><a href="#packaging" class="hover:text-champagne-light transition">Thiết kế bao bì</a></li>
+                        <li><a href="#unbox-sim" class="hover:text-champagne-light transition">Thử vận may mở hộp</a></li>
+                        <li><a href="#reviews" class="hover:text-champagne-light transition">Đánh giá khách hàng</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-champagne-light mb-4">Chính sách Blind Box</h4>
+                    <ul class="space-y-2.5 text-xs text-cream/80">
+                        <li>Cam kết 100% thủ công & kiểm định</li>
+                        <li>Bảo hành lỗi kỹ thuật 1 đổi 1</li>
+                        <li>Đóng gói chống sốc & kèm thiệp miễn phí</li>
+                        <li>Giao hàng hỏa tốc toàn quốc 1–3 ngày</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-champagne-light mb-4">Mạng xã hội</h4>
+                    <p class="text-xs text-cream/75 mb-4">Theo dõi để xem video unbox thực tế và săn mã giảm giá mùa lễ hội.</p>
+                    <div class="flex gap-2.5">
+                        <a href="https://i.postimg.cc/nLLZCTRq/1797176683332-569059212987665824-g8841822323337863665-dc417fdf51c3fe314cdb788eb066c795.jpg" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/10 hover:bg-champagne hover:text-burgundy-dark flex items-center justify-center text-xs font-bold transition">IG</a>
+                        <a href="#contact" class="w-9 h-9 rounded-full bg-white/10 hover:bg-champagne hover:text-burgundy-dark flex items-center justify-center text-xs font-bold transition">TT</a>
+                        <a href="https://www.facebook.com/share/1JRDifKxPa/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/10 hover:bg-champagne hover:text-burgundy-dark flex items-center justify-center text-xs font-bold transition">FB</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-cream/60 gap-3">
+                <p>© 2026 Velvet & Crystal Handmade Studio. All rights reserved.</p>
+                <p>Crafted with warmth for Christmas Collection 🎄</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PRODUCT DETAIL MODAL -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-cream rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-champagne/50 animate-[fadeIn_0.2s_ease-out]">
+            <div id="detail-content"></div>
+        </div>
+    </div>
+
+    <!-- CART DRAWER -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col border-l border-champagne/40">
+        <div class="p-6 bg-burgundy text-cream flex items-center justify-between">
+            <div>
+                <h3 class="font-serif text-2xl font-bold">Giỏ Quà Giáng Sinh</h3>
+                <p class="text-xs text-champagne-light">Freeship cho đơn từ 500.000₫</p>
+            </div>
+            <button onclick="toggleCart()" class="p-2 rounded-full hover:bg-white/10 transition">✕</button>
+        </div>
+
+        <div class="px-6 py-3 bg-champagne-pale border-b border-champagne/30 text-xs">
+            <div id="shipping-text" class="font-medium text-burgundy mb-1.5"></div>
+            <div class="w-full h-2 bg-white rounded-full overflow-hidden">
+                <div id="shipping-bar" class="h-full bg-pine transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+        <div class="p-6 bg-white border-t border-champagne/30 space-y-4">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-stone-600">
+                    <span>Tạm tính</span>
+                    <span id="cart-subtotal">0₫</span>
+                </div>
+                <div class="flex justify-between text-stone-600">
+                    <span>Phí vận chuyển</span>
+                    <span id="cart-shipping">30.000₫</span>
+                </div>
+                <div class="flex justify-between font-bold text-base text-burgundy pt-2 border-t border-stone-100">
+                    <span>Tổng thanh toán</span>
+                    <span id="cart-total">0₫</span>
+                </div>
+            </div>
+            <button onclick="openCheckout()" id="checkout-btn" class="w-full py-3.5 rounded-full bg-burgundy hover:bg-burgundy-dark disabled:opacity-40 text-cream font-bold text-sm shadow-md transition">
+                Tiến hành đặt hàng
+            </button>
+        </div>
+    </aside>
+
+    <!-- CHECKOUT MODAL -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+        <div class="bg-cream rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-champagne/50 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 border-b border-stone-200">
+                <h3 class="font-serif text-2xl font-bold text-burgundy">Hoàn Tất Đơn Hàng</h3>
+                <button onclick="closeCheckout()" class="text-stone-500 hover:text-burgundy text-lg">✕</button>
+            </div>
+
+            <form id="checkout-form" class="space-y-4 mt-5">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-stone-700 mb-1">Người nhận hàng *</label>
+                    <input type="text" required id="order-name" placeholder="Họ và tên người nhận" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 bg-white text-sm outline-none focus:border-burgundy">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-stone-700 mb-1">Số điện thoại nhận hàng *</label>
+                    <input type="tel" required id="order-phone" placeholder="09xx xxx xxx" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 bg-white text-sm outline-none focus:border-burgundy">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-stone-700 mb-1">Địa chỉ giao hàng *</label>
+                    <input type="text" required id="order-address" placeholder="Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 bg-white text-sm outline-none focus:border-burgundy">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-stone-700 mb-1">Lời chúc viết thiệp Giáng sinh (Miễn phí)</label>
+                    <input type="text" id="order-note" placeholder="Ví dụ: Merry Christmas! Chúc cậu mùa đông ấm áp..." class="w-full px-4 py-2.5 rounded-xl border border-stone-200 bg-white text-sm outline-none focus:border-burgundy">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-stone-700 mb-1">Phương thức thanh toán</label>
+                    <select class="w-full px-4 py-2.5 rounded-xl border border-stone-200 bg-white text-sm outline-none focus:border-burgundy">
+                        <option>Thanh toán khi nhận hàng (COD)</option>
+                        <option>Chuyển khoản ngân hàng / QR Code</option>
+                    </select>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-champagne-pale/70 border border-champagne/40 flex justify-between items-center">
+                    <span class="text-sm font-semibold text-stone-800">Tổng thanh toán:</span>
+                    <span id="checkout-total-display" class="font-serif text-2xl font-bold text-burgundy">0₫</span>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-full bg-pine hover:bg-pine-dark text-cream font-bold text-sm shadow-lg transition">
+                    Xác nhận đặt hộp quà 🎄
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-pine text-cream px-5 py-3.5 rounded-2xl shadow-xl border border-champagne/40 flex items-center gap-3 text-sm max-w-sm">
+        <span class="text-champagne-light text-lg">✨</span>
+        <span id="toast-msg">Đã thêm vào giỏ hàng!</span>
+    </div>
+
+    <script>
+        // Product Catalog Data
+        const products = [
+            {
+                id: 'mystery-single',
+                name: 'Mystery Christmas Box (1 Hộp Lẻ)',
+                category: 'blindbox',
+                badge: 'Best Seller • Bí Mật',
+                badgeColor: 'bg-burgundy text-cream',
+                rate: 'Ngẫu nhiên 1/6 mẫu',
+                price: 129000,
+                shortDesc: 'Hộp niêm phong bí mật chứa 1 nhân vật kẽm nhung tinh thể ngẫu nhiên kèm thẻ sưu tầm.',
+                fullDesc: 'Trải nghiệm hồi hộp nguyên bản của dòng Blind Box thủ công. Bên trong hộp quà ép kim là 1 trong 5 mẫu thiết kế tiêu chuẩn hoặc phiên bản siêu hiếm Secret Edition (tỷ lệ 1:72). Đi kèm móc khóa mạ vàng champagne và túi thơm quế hồi.',
+                specs: ['Kích thước charm: ~8.5 x 6 cm', 'Chất liệu: Kẽm nhung sợi dày + Pha lê K9', 'Đóng gói: Hộp giấy mỹ thuật niêm phong'],
+                svg: `<svg viewBox="0 0 200 200" class="w-40 h-40 mx-auto">
+                        <rect x="40" y="75" width="120" height="90" rx="12" fill="#6B1325" stroke="#D4AF37" stroke-width="3"/>
+                        <rect x="90" y="75" width="20" height="90" fill="#163A2B"/>
+                        <rect x="34" y="55" width="132" height="24" rx="8" fill="#8E1D34" stroke="#D4AF37" stroke-width="3"/>
+                        <rect x="90" y="55" width="20" height="24" fill="#163A2B"/>
+                        <circle cx="100" cy="120" r="22" fill="#FAF6F0" stroke="#D4AF37" stroke-width="2.5"/>
+                        <text x="100" y="129" text-anchor="middle" fill="#6B1325" font-family="Cormorant Garamond, serif" font-size="28" font-weight="bold">?</text>
+                        <path d="M100 55C85 35 60 38 66 53C71 61 90 57 100 55Z" fill="#D4AF37"/>
+                        <path d="M100 55C115 35 140 38 134 53C129 61 110 57 100 55Z" fill="#EAD07A"/>
+                      </svg>`
+            },
+            {
+                id: 'mystery-set',
+                name: 'Trọn Bộ 1 Set (6 Hộp Không Trùng)',
+                category: 'blindbox',
+                badge: 'Không Trùng Mẫu',
+                badgeColor: 'bg-pine text-champagne-light',
+                rate: 'Đủ 6 hộp không trùng',
+                price: 749000,
+                comparePrice: 774000,
+                image: 'https://i.postimg.cc/639WLtp3/1797179735687-569059212987665824-658267456414303335-15cea1f64c8efc2622482a13e237815c.jpg',
+                imageAlt: 'Trọn bộ 1 set 6 hộp Blind Box Crystals Merry Christmas không trùng lặp',
+                shortDesc: 'Trọn bộ 1 set 6 hộp không trùng lặp, kèm kệ trưng bày và bao bì Giáng sinh đồng bộ.',
+                fullDesc: 'Lựa chọn lý tưởng cho nhà sưu tầm hoặc làm quà tặng nhóm bạn. Trọn bộ 1 set 6 hộp không trùng lặp, đóng gói gọn gàng và miễn phí vận chuyển.',
+                specs: ['Số lượng: Trọn bộ 1 set 6 hộp không trùng', 'Giá ưu đãi: 749.000₫ (giá gốc 774.000₫)', 'Tặng kèm: Thiệp Giáng sinh & Freeship'],
+                svg: ''
+            },
+            {
+                id: 'cuppy-claus',
+                name: 'Cuppy Claus',
+                category: 'regular',
+                badge: 'Mẫu trong Blind Box',
+                badgeColor: 'bg-cream-dark text-pine',
+                rate: 'Mẫu thường • Ngẫu nhiên trong hộp',
+                price: 129000,
+                image: 'https://i.postimg.cc/L8tFyw7y/1797179691741-569059212987665824-658267456414303335-d39a31286dc2a2e7a7fdd0f66a0d8e26.jpg',
+                imageAlt: 'Nhân vật Cuppy Claus kẽm nhung trong bộ sưu tập Crystals Merry Christmas',
+                shortDesc: 'Ông già Noel Cuppy Claus đội mũ nhung đỏ lấp lánh, râu trắng xốp mềm đáng yêu.',
+                fullDesc: 'Tạo hình Cuppy Claus lấy cảm hứng từ chiếc cốc cupcake ấm áp mùa đông với mũ Noel đỏ nhũ và bộ râu trắng dày mịn thủ công.',
+                specs: ['Chất liệu: Kẽm nhung thủ công + hạt tinh thể', 'Phiên bản: Mẫu thường (mở ngẫu nhiên)', 'Phụ kiện: Móc khóa & thẻ nhân vật'],
+                svg: ''
+            },
+            {
+                id: 'marshie',
+                name: 'Marshie',
+                category: 'regular',
+                badge: 'Mẫu trong Blind Box',
+                badgeColor: 'bg-cream-dark text-pine',
+                rate: 'Mẫu thường • Ngẫu nhiên trong hộp',
+                price: 129000,
+                image: 'https://i.postimg.cc/L836qJHq/1797179691722-569059212987665824-658267456414303335-2255a947870a40fb197a92e6a009d007.jpg',
+                imageAlt: 'Nhân vật người tuyết Marshie kẽm nhung trong bộ sưu tập Crystals Merry Christmas',
+                shortDesc: 'Người tuyết Marshie trắng muốt đội mũ Noel đỏ và quấn khăn choàng xanh đỏ.',
+                fullDesc: 'Chú người tuyết Marshie bầu bĩnh mềm mại với đôi mắt tròn long lanh, chiếc mũ chóp đỏ rực rỡ và khăn len xoắn tông màu Giáng sinh.',
+                specs: ['Chất liệu: Kẽm nhung thủ công + hạt tinh thể', 'Phiên bản: Mẫu thường (mở ngẫu nhiên)', 'Phụ kiện: Móc khóa & thẻ nhân vật'],
+                svg: ''
+            },
+            {
+                id: 'bellora-swirly',
+                name: 'Bellora Swirly',
+                category: 'regular',
+                badge: 'Mẫu trong Blind Box',
+                badgeColor: 'bg-cream-dark text-pine',
+                rate: 'Mẫu thường • Ngẫu nhiên trong hộp',
+                price: 129000,
+                image: 'https://i.postimg.cc/qqPWwxGV/1797179691732-569059212987665824-658267456414303335-c828f6e2c1db920f3a920d6865cd518c.jpg',
+                imageAlt: 'Nhân vật chuông vàng kẹo gậy Bellora Swirly kẽm nhung trong bộ sưu tập Crystals Merry Christmas',
+                shortDesc: 'Chuông vàng ấm áp kết hợp lá thông xanh và cặp kẹo gậy xoắn đỏ trắng.',
+                fullDesc: 'Thiết kế Bellora Swirly mang đậm không khí lễ hội với chiếc chuông vàng nhung mềm, nơ xanh lá thông và cây kẹo gậy xoắn đặc trưng.',
+                specs: ['Chất liệu: Kẽm nhung thủ công + hạt tinh thể', 'Phiên bản: Mẫu thường (mở ngẫu nhiên)', 'Phụ kiện: Móc khóa & thẻ nhân vật'],
+                svg: ''
+            },
+            {
+                id: 'vani',
+                name: 'Vani',
+                category: 'regular',
+                badge: 'Mẫu trong Blind Box',
+                badgeColor: 'bg-cream-dark text-pine',
+                rate: 'Mẫu thường • Ngẫu nhiên trong hộp',
+                price: 129000,
+                image: 'https://i.postimg.cc/1zSsss6L/1797179691764-569059212987665824-658267456414303335-c37ace035a1944e52a17df9126cd5692.jpg',
+                imageAlt: 'Nhân vật tuần lộc Vani kẽm nhung trong bộ sưu tập Crystals Merry Christmas',
+                shortDesc: 'Tuần lộc Vani lông kem vani dịu nhẹ, mũi đỏ và khăn choàng sọc xanh đỏ.',
+                fullDesc: 'Chú tuần lộc Vani với bộ lông màu kem ấm áp, cặp sừng nâu đậm và chiếc mũi đỏ nổi bật mang đến cảm giác ngọt ngào cho mùa Giáng sinh.',
+                specs: ['Chất liệu: Kẽm nhung thủ công + hạt tinh thể', 'Phiên bản: Mẫu thường (mở ngẫu nhiên)', 'Phụ kiện: Móc khóa & thẻ nhân vật'],
+                svg: ''
+            },
+            {
+                id: 'choco',
+                name: 'Choco',
+                category: 'regular',
+                badge: 'Mẫu trong Blind Box',
+                badgeColor: 'bg-cream-dark text-pine',
+                rate: 'Mẫu thường • Ngẫu nhiên trong hộp',
+                price: 129000,
+                image: 'https://i.postimg.cc/qqNdjRVB/1797179691750-569059212987665824-658267456414303335-088e2bc37474d61b8a73bb8db34c22c5.jpg',
+                imageAlt: 'Nhân vật tuần lộc Choco kẽm nhung trong bộ sưu tập Crystals Merry Christmas',
+                shortDesc: 'Tuần lộc Choco nâu socola ấm áp với chiếc mũi hình trái tim đỏ nổi bật.',
+                fullDesc: 'Choco là chú tuần lộc mang sắc nâu socola ngọt ngào, điểm nhấn là chiếc mũi trái tim đỏ rực rỡ và khăn choàng xanh trắng mềm mại.',
+                specs: ['Chất liệu: Kẽm nhung thủ công + hạt tinh thể', 'Phiên bản: Mẫu thường (mở ngẫu nhiên)', 'Phụ kiện: Móc khóa & thẻ nhân vật'],
+                svg: ''
+            },
+            {
+                id: 'secret-angel',
+                name: 'Secret: Golden Starlight Angel',
+                category: 'secret',
+                badge: '✨ SECRET EDITION (1:72)',
+                badgeColor: 'bg-gradient-to-r from-champagne to-champagne-light text-burgundy-dark',
+                rate: 'Tỷ lệ siêu hiếm: 1.38% (1:72)',
+                price: 129000,
+                shortDesc: 'Phiên bản bí mật giới hạn: Thiên thần ánh sao với đôi cánh pha lê tinh thể và vầng hào quang vàng.',
+                fullDesc: 'Thiết kế đặc biệt chỉ xuất hiện ngẫu nhiên với tỷ lệ 1:72 hộp. Đôi cánh được kết từ pha lê cắt giác cao cấp và kẽm nhung ánh kim champagne, đi kèm thẻ chứng nhận đánh số giới hạn.',
+                specs: ['Tỷ lệ xuất hiện: 1 trên 72 hộp', 'Chất liệu đặc biệt: Kẽm nhung ánh kim + Pha lê Áo', 'Độc quyền: Không bán lẻ trực tiếp, chỉ có trong Blind Box'],
+                svg: `<svg viewBox="0 0 200 200" class="w-40 h-40 mx-auto">
+                        <ellipse cx="100" cy="42" rx="22" ry="6" fill="none" stroke="#D4AF37" stroke-width="3.5"/>
+                        <path d="M84 96C50 74 36 98 56 122C68 134 84 118 84 96Z" fill="#EAD07A" fill-opacity="0.85" stroke="#D4AF37" stroke-width="2"/>
+                        <path d="M116 96C150 74 164 98 144 122C132 134 116 118 116 96Z" fill="#EAD07A" fill-opacity="0.85" stroke="#D4AF37" stroke-width="2"/>
+                        <path d="M100 84L72 154H128L100 84Z" fill="#FAF6F0" stroke="#D4AF37" stroke-width="3"/>
+                        <circle cx="100" cy="68" r="16" fill="#FFE8D6" stroke="#D4AF37" stroke-width="2"/>
+                        <path d="M100 105L103 113L111 116L103 119L100 127L97 119L89 116L97 113L100 105Z" fill="#D4AF37"/>
+                      </svg>`
+            }
+        ];
+
+        // State
+        let cart = JSON.parse(localStorage.getItem('vc_christmas_cart')) || [];
+        let currentFilter = 'all';
+
+        function formatVND(amount) {
+            return amount.toLocaleString('vi-VN') + '₫';
+        }
+
+        function renderProductVisual(p) {
+            if (p.image) {
+                return `<img src="${p.image}" alt="${p.imageAlt || p.name}" loading="lazy" class="w-40 h-40 aspect-square object-cover rounded-2xl mx-auto shadow-md border border-champagne/40">`;
+            }
+            return p.svg;
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const filtered = currentFilter === 'all' 
+                ? products 
+                : products.filter(p => p.category === currentFilter);
+
+            grid.innerHTML = filtered.map(p => {
+                const isSecret = p.category === 'secret';
+                const orderTargetId = p.category === 'blindbox' ? p.id : 'mystery-single';
+                const btnText = p.category === 'blindbox' ? 'Thêm vào giỏ hàng' : 'Đặt Blind Box để săn mẫu';
+
+                return `
+                <div class="rounded-3xl overflow-hidden flex flex-col justify-between card-hover ${isSecret ? 'bg-gradient-to-b from-burgundy-dark to-pine-dark text-cream border-2 border-champagne shadow-xl' : 'bg-white border border-champagne/30 text-stone-800 shadow-sm'}">
+                    <div>
+                        <div class="relative p-6 pt-8 ${isSecret ? 'bg-white/5' : 'bg-cream/70'} flex items-center justify-center">
+                            <span class="absolute top-4 left-4 text-[11px] font-bold px-3 py-1 rounded-full ${p.badgeColor} shadow-xs">
+                                ${p.badge}
+                            </span>
+                            <button onclick="openProductDetail('${p.id}')" class="absolute top-4 right-4 w-8 h-8 rounded-full ${isSecret ? 'bg-white/15 text-cream hover:bg-champagne hover:text-burgundy-dark' : 'bg-white text-stone-600 hover:text-burgundy'} flex items-center justify-center shadow-xs transition" title="Xem chi tiết">
+                                👁️
+                            </button>
+                            <div onclick="openProductDetail('${p.id}')" class="cursor-pointer transition transform hover:scale-105">
+                                ${renderProductVisual(p)}
+                            </div>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="text-xs font-semibold ${isSecret ? 'text-champagne-light' : 'text-pine'} mb-1">
+                                ${p.rate}
+                            </div>
+                            <h3 onclick="openProductDetail('${p.id}')" class="font-serif text-2xl font-bold cursor-pointer hover:underline ${isSecret ? 'text-cream' : 'text-burgundy'}">
+                                ${p.name}
+                            </h3>
+                            <p class="text-xs sm:text-sm mt-2 leading-relaxed ${isSecret ? 'text-cream/80' : 'text-stone-600'}">
+                                ${p.shortDesc}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2">
+                        <div class="flex items-center justify-between mb-4 pt-3 border-t ${isSecret ? 'border-white/15' : 'border-stone-100'}">
+                            <span class="text-xs ${isSecret ? 'text-cream/70' : 'text-stone-500'}">
+                                ${p.category === 'blindbox' ? 'Giá niêm yết' : 'Mở từ hộp lẻ'}
+                            </span>
+                            <div class="text-right">
+                                ${p.comparePrice ? `<span class="block text-xs line-through ${isSecret ? 'text-cream/55' : 'text-stone-400'}">${formatVND(p.comparePrice)}</span>` : ''}
+                                <span class="font-serif text-2xl font-bold ${isSecret ? 'text-champagne-light' : 'text-burgundy'}">
+                                    ${formatVND(p.price)}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="addToCart('${orderTargetId}')" class="flex-1 py-3 px-4 rounded-full font-bold text-xs sm:text-sm transition shadow-sm ${isSecret ? 'bg-champagne hover:bg-champagne-light text-burgundy-dark' : 'bg-burgundy hover:bg-burgundy-dark text-cream'}">
+                                ${btnText}
+                            </button>
+                            <button onclick="openProductDetail('${p.id}')" class="px-4 py-3 rounded-full text-xs font-semibold border transition ${isSecret ? 'border-champagne/40 text-cream hover:bg-white/10' : 'border-stone-200 text-stone-700 hover:border-burgundy'}">
+                                Chi tiết
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-burgundy', 'text-cream', 'shadow');
+                    b.classList.add('bg-white', 'text-stone-700');
+                });
+                btn.classList.add('active', 'bg-burgundy', 'text-cream', 'shadow');
+                btn.classList.remove('bg-white', 'text-stone-700');
+                currentFilter = btn.dataset.filter;
+                renderProducts();
+            });
+        });
+
+        function openProductDetail(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            const orderTargetId = p.category === 'blindbox' ? p.id : 'mystery-single';
+
+            document.getElementById('detail-content').innerHTML = `
+                <div class="grid md:grid-cols-12">
+                    <div class="md:col-span-5 bg-gradient-to-br from-burgundy-dark to-pine-dark p-8 flex flex-col items-center justify-center text-center text-cream">
+                        ${renderProductVisual(p)}
+                        <span class="mt-4 text-[11px] uppercase tracking-widest px-3 py-1 rounded-full bg-champagne/20 text-champagne-light border border-champagne/40">
+                            ${p.rate}
+                        </span>
+                    </div>
+                    <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start gap-2">
+                                <span class="text-xs font-bold text-pine uppercase tracking-wider">${p.badge}</span>
+                                <button onclick="closeProductDetail()" class="text-stone-400 hover:text-burgundy text-xl leading-none">✕</button>
+                            </div>
+                            <h3 class="font-serif text-3xl font-bold text-burgundy mt-1">${p.name}</h3>
+                            <div class="flex items-baseline gap-2.5 mt-2">
+                                <span class="font-serif text-2xl font-bold text-pine">${formatVND(p.price)}</span>
+                                ${p.comparePrice ? `<span class="text-sm line-through text-stone-400">${formatVND(p.comparePrice)}</span>` : ''}
+                            </div>
+                            <p class="text-sm text-stone-600 mt-3 leading-relaxed">${p.fullDesc}</p>
+                            
+                            <div class="mt-4 bg-white p-4 rounded-2xl border border-champagne/30 space-y-1.5">
+                                <div class="text-xs font-bold uppercase text-stone-800">Thông tin chế tác:</div>
+                                ${p.specs.map(s => `<div class="text-xs text-stone-600">• ${s}</div>`).join('')}
+                            </div>
+
+                            <div class="mt-3 text-[11px] text-burgundy bg-burgundy/5 p-2.5 rounded-xl">
+                                🎁 Lưu ý Blind Box: Sản phẩm giao dạng hộp niêm phong bí mật, không chọn trước mẫu bên trong.
+                            </div>
+                        </div>
+
+                        <div class="mt-6 flex gap-3">
+                            <button onclick="addToCart('${orderTargetId}'); closeProductDetail();" class="flex-1 py-3 rounded-full bg-burgundy hover:bg-burgundy-dark text-cream font-bold text-sm transition">
+                                Thêm vào giỏ hàng
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProductDetail() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveCart() {
+            localStorage.setItem('vc_christmas_cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    qty: 1
+                });
+            }
+            saveCart();
+            showToast(`Đã thêm "${product.name}" vào giỏ quà!`);
+        }
+
+        function quickBuyFullSet() {
+            addToCart('mystery-single');
+            toggleCart(true);
+        }
+
+        function updateQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            }
+            saveCart();
+        }
+
+        function removeItem(id) {
+            cart = cart.filter(i => i.id !== id);
+            saveCart();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-badge').textContent = totalQty;
+
+            const container = document.getElementById('cart-items');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 space-y-3">
+                        <div class="text-4xl">🎄</div>
+                        <div class="font-serif text-xl font-bold text-burgundy">Giỏ quà của bạn đang trống</div>
+                        <p class="text-xs text-stone-500">Hãy chọn một chiếc hộp Blind Box bí mật để bắt đầu mùa Giáng sinh nhé!</p>
+                    </div>
+                `;
+                document.getElementById('checkout-btn').disabled = true;
+            } else {
+                document.getElementById('checkout-btn').disabled = false;
+                container.innerHTML = cart.map(item => `
+                    <div class="bg-white p-4 rounded-2xl border border-champagne/30 flex items-center justify-between gap-3">
+                        <div class="flex-1">
+                            <h4 class="font-serif text-lg font-bold text-burgundy leading-tight">${item.name}</h4>
+                            <div class="text-xs text-pine font-semibold mt-0.5">${formatVND(item.price)}</div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="updateQty('${item.id}', -1)" class="w-7 h-7 rounded-full bg-cream-dark hover:bg-champagne/40 font-bold text-sm">-</button>
+                            <span class="w-6 text-center text-sm font-bold">${item.qty}</span>
+                            <button onclick="updateQty('${item.id}', 1)" class="w-7 h-7 rounded-full bg-cream-dark hover:bg-champagne/40 font-bold text-sm">+</button>
+                        </div>
+                        <button onclick="removeItem('${item.id}')" class="text-stone-400 hover:text-red-600 text-xs ml-1" title="Xóa">✕</button>
+                    </div>
+                `).join('');
+            }
+
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const freeShipThreshold = 500000;
+            const shipping = subtotal === 0 ? 0 : (subtotal >= freeShipThreshold ? 0 : 30000);
+            const total = subtotal + shipping;
+
+            document.getElementById('cart-subtotal').textContent = formatVND(subtotal);
+            document.getElementById('cart-shipping').textContent = shipping === 0 && subtotal > 0 ? 'Miễn phí' : formatVND(shipping);
+            document.getElementById('cart-total').textContent = formatVND(total);
+            document.getElementById('checkout-total-display').textContent = formatVND(total);
+
+            const pct = Math.min(100, (subtotal / freeShipThreshold) * 100);
+            document.getElementById('shipping-bar').style.width = pct + '%';
+            if (subtotal >= freeShipThreshold) {
+                document.getElementById('shipping-text').innerHTML = '🎉 Chúc mừng! Đơn hàng của bạn được <strong>Miễn phí vận chuyển</strong>';
+            } else {
+                const remain = freeShipThreshold - subtotal;
+                document.getElementById('shipping-text').innerHTML = `Mua thêm <strong>${formatVND(remain)}</strong> để được Freeship & thiệp viết tay`;
+            }
+        }
+
+        function toggleCart(forceOpen = null) {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            const isClosed = drawer.classList.contains('translate-x-full');
+            const shouldOpen = forceOpen !== null ? forceOpen : isClosed;
+
+            if (shouldOpen) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function openCheckout() {
+            if (cart.length === 0) return;
+            toggleCart(false);
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckout() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('checkout-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('order-name').value.trim();
+            cart = [];
+            saveCart();
+            closeCheckout();
+            e.target.reset();
+            showToast(`🎄 Đặt hàng thành công! Cảm ơn ${name}, hộp quà Giáng sinh đang được chuẩn bị.`);
+        });
+
+        function simulateUnbox() {
+            const stage = document.getElementById('sim-stage');
+            const box = document.getElementById('sim-box');
+            if (box) {
+                box.classList.add('box-shaking');
+            }
+
+            setTimeout(() => {
+                const roll = Math.random();
+                let drawn;
+                if (roll < 0.12) {
+                    drawn = products.find(p => p.id === 'secret-angel');
+                } else {
+                    const regulars = products.filter(p => p.category === 'regular');
+                    drawn = regulars[Math.floor(Math.random() * regulars.length)];
+                }
+
+                const isSecret = drawn.id === 'secret-angel';
+                stage.innerHTML = `
+                    <div class="animate-[fadeIn_0.4s_ease-out] text-center">
+                        <div class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-2 ${isSecret ? 'bg-champagne text-burgundy-dark' : 'bg-white/15 text-champagne-light'}">
+                            ${isSecret ? '🌟 CHÚC MỪNG! BẠN MỞ TRÚNG SECRET EDITION!' : '🎁 BẠN ĐÃ MỞ ĐƯỢC'}
+                        </div>
+                        <div class="my-2 transform scale-110">${renderProductVisual(drawn)}</div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-champagne-light mt-2">${drawn.name}</h3>
+                        <p class="text-xs text-cream/80 max-w-md mx-auto mt-1">${drawn.shortDesc}</p>
+                    </div>
+                `;
+            }, 620);
+        }
+
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value.trim();
+            const phone = document.getElementById('contact-phone').value.trim();
+            const email = document.getElementById('contact-email').value.trim();
+            const message = document.getElementById('contact-message').value.trim();
+
+            let valid = true;
+
+            const showErr = (id, cond) => {
+                const el = document.getElementById(id);
+                if (cond) { el.classList.remove('hidden'); valid = false; }
+                else { el.classList.add('hidden'); }
+            };
+
+            showErr('err-name', name.length < 2);
+            showErr('err-phone', !/^(0|\+84)[0-9]{9,10}$/.test(phone.replace(/\s+/g, '')));
+            showErr('err-email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+            showErr('err-message', message.length < 10);
+
+            if (valid) {
+                document.getElementById('contact-success').classList.remove('hidden');
+                e.target.reset();
+                showToast('Đã gửi tin nhắn thành công!');
+            }
+        });
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let flakes = [];
+
+        function resizeSnow() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeSnow);
+        resizeSnow();
+
+        for (let i = 0; i < 45; i++) {
+            flakes.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 2.5 + 1,
+                d: Math.random() * 0.6 + 0.3,
+                drift: Math.random() * 0.6 - 0.3
+            });
+        }
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = 'rgba(255, 250, 240, 0.75)';
+            ctx.beginPath();
+            for (let f of flakes) {
+                ctx.moveTo(f.x, f.y);
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            }
+            ctx.fill();
+            for (let f of flakes) {
+                f.y += f.d;
+                f.x += f.drift;
+                if (f.y > canvas.height) {
+                    f.y = -5;
+                    f.x = Math.random() * canvas.width;
+                }
+                if (f.x > canvas.width) f.x = 0;
+                if (f.x < 0) f.x = canvas.width;
+            }
+            requestAnimationFrame(drawSnow);
+        }
+        drawSnow();
+
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="620115d8-1980-4f94-8bdc-f9e64a107580" data-app-host="app.netlify.com" data-account-tier="free"></script>
